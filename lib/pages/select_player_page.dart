@@ -105,16 +105,7 @@ class SelectPlayerPage extends StatelessWidget {
             padding: EdgeInsets.all(5.sdp),
             child: Column(
               children: [
-                Expanded(
-                  flex: 3,
-                  child: Row(
-                    children: [
-                      Logo(size: 30.sdp),
-                      SizedBox(width: 10.sdp),
-                      T(S.app_name, size: 16),
-                    ],
-                  ),
-                ),
+                const Spacer(flex: 2),
                 Expanded(
                   flex: 20,
                   child: Center(
@@ -127,13 +118,27 @@ class SelectPlayerPage extends StatelessWidget {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
+                            // Logo and name centred at the top of the panel.
+                            Logo(size: 40.sdp),
+                            SizedBox(height: 4.sdp),
+                            T(S.app_name, size: 14, align: TextAlign.center),
+                            SizedBox(height: 8.sdp),
                             for (var i = 0; i < opts.length; i += 2)
-                              Row(
-                                children: [
-                                  Expanded(child: _LoginRow(opts[i])),
-                                  Expanded(child: i + 1 < opts.length ? _LoginRow(opts[i + 1]) : const SizedBox()),
-                                ],
-                              ),
+                              i + 1 < opts.length
+                                  ? Row(
+                                      children: [
+                                        Expanded(child: _LoginRow(opts[i])),
+                                        Expanded(child: _LoginRow(opts[i + 1])),
+                                      ],
+                                    )
+                                  // A last button on its own sits in the middle.
+                                  : Row(
+                                      children: [
+                                        const Spacer(),
+                                        Expanded(flex: 2, child: _LoginRow(opts[i])),
+                                        const Spacer(),
+                                      ],
+                                    ),
                           ],
                         ),
                       ),
