@@ -6,7 +6,7 @@
 		     iOS app ID from AdMob before the App Store release (and the ad
 		     unit IDs in lib/config.dart). -->
 		<key>GADApplicationIdentifier</key>
-		<string>ca-app-pub-3940256099942544~1458002511</string>
+		<string>ca-app-pub-3121223935308540~8945645084</string>
 		<key>SKAdNetworkItems</key>
 		<array>
 			<dict>
