@@ -6,7 +6,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
@@ -78,16 +77,6 @@ class Ads {
         // Like GDPRChecker.canLoadAd: only "required but not given" blocks ads.
         final st = await ConsentInformation.instance.getConsentStatus();
         if (st == ConsentStatus.required) return c.complete(false);
-        // iPhone: Apple's "Allow tracking?" prompt (App Tracking Transparency),
-        // asked once after the consent form. Ads still show if the user says no.
-        if (Platform.isIOS) {
-          try {
-            if (await AppTrackingTransparency.trackingAuthorizationStatus ==
-                TrackingStatus.notDetermined) {
-              await AppTrackingTransparency.requestTrackingAuthorization();
-            }
-          } catch (_) {}
-        }
         await MobileAds.instance.initialize();
         _ok = true;
         if (_interOn) _loadInter();

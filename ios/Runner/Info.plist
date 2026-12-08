@@ -231,8 +231,6 @@
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 		<key>CFBundleInfoDictionaryVersion</key>
 		<string>6.0</string>
-		<key>NSUserTrackingUsageDescription</key>
-		<string>This lets us show you more relevant ads. You can still use the app and see ads if you say no.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>Choose a video from your library to play it in Local Storage.</string>
 		<key>CFBundleName</key>
