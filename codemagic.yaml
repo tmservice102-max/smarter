@@ -1,6 +1,6 @@
 # Codemagic build for iPhone (no Mac needed).
 # Before the first build, in Codemagic:
-#  1. Teams > Integrations > App Store Connect: add an API key (name it "ASC").
+#  1. Teams > Integrations > App Store Connect: add an API key (name it "asc_key").
 #  2. Change bundle_id below to the Bundle ID you registered at developer.apple.com.
 workflows:
   ios-release:
@@ -8,7 +8,7 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     integrations:
-      app_store_connect: ASC
+      app_store_connect: asc_key
     environment:
       flutter: stable
       java: 21
