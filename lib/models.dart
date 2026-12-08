@@ -156,7 +156,14 @@ class Account {
     String kind = 'xui',
   }) => Account._(AccountType.xtream, name, normalizeServer(server), username, password, kind);
   factory Account.playlist({required String name, required String url}) =>
-      Account._(AccountType.playlist, name, url.trim(), '', '');
+      Account._(AccountType.playlist, name, _playlistUrl(url), '', '');
+
+  /// http:// is added when the scheme is missing; local files stay as they are.
+  static String _playlistUrl(String s) {
+    final v = s.trim();
+    if (v.isEmpty || v.startsWith('/') || v.contains('://')) return v;
+    return 'http://$v';
+  }
 
   String get id => '${type.name}|$server|$username';
 
