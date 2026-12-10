@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /ns-admin/
+Disallow: /install/
+Allow: /
+
+Sitemap: https://smartersapp.org/sitemap.xml
